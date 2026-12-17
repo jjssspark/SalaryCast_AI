@@ -100,10 +100,8 @@ AWARDS = """
     ORDER BY a.award_year, a.player_id, a.award_type
 """
 
-# 계약 파일에서 온 생년은 FA_CONTRACTS가 따로 돌려주므로 여기서는 뺀다.
 BIRTHS = """
-    SELECT player_id, birth_year FROM player_births
-    WHERE source <> 'fa_contract' ORDER BY player_id
+    SELECT player_id, birth_year FROM player_births ORDER BY player_id
 """
 
 HITTER_SEASONS = """

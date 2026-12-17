@@ -96,7 +96,7 @@ def load_birth_lookup() -> dict[int, int]:
     """선수 생년. player_id -> 연도. 없으면 빈 dict.
 
     네이버가 생년월일을 주지 않아 scripts/collect_player_birth.py가
-    위키데이터에서 받아 채운다. 이름이 아니라 player_id를 키로 쓴다.
+    위키데이터에서 받아 채우고, 거기 없는 선수는 계약 파일의 생년을 쓴다. 이름이 아니라 player_id를 키로 쓴다.
     같은 이름이 96쌍이라 이름으로 붙이면 다른 사람의 생년이 들어온다.
     """
     table = _query(db.BIRTHS)

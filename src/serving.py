@@ -243,7 +243,7 @@ def build_card(context: Context, player_id: int) -> Card:
     row = build_serving_row(
         seasons=seasons,
         fa_year=fa_year,
-        age_at_fa=resolve_age_at(name, fa_year, context.fa, context.birth, player_id),
+        age_at_fa=resolve_age_at(fa_year, context.birth, int(player_id)),
         group_value=group_value,
         star=star,
         market_level=market_level_for(context.fa, fa_year, is_hitter),
@@ -386,7 +386,8 @@ def overall_median(context: Context, is_hitter: bool) -> float:
 
 def team_offers(context: Context, card: Card) -> pd.DataFrame:
     """구단별 예상 제시가. 포지션 필요도·우승 의지·재정 여력을 곱한다."""
-    key = card.position_code if card.is_hitter else "P"
+    # 필요도 자료에는 중간 계투(RP)가 따로 없다. 맡는 이닝이 가장 비슷한 셋업(SU) 값을 쓴다.
+    key = card.position_code if card.is_hitter else {"RP": "SU"}.get(card.role, card.role)
     matched = context.position_need
     matched = matched[matched["position"] == key][["team_name", "need_score"]]
 

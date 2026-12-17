@@ -87,10 +87,14 @@ def test_player_tables_match_the_csv():
         data_loader.load_awards(), _csv("star_features_v2.csv"), ["player_id", "year", "award"]
     )
     _assert_same(data_loader.load_extensions(), _csv("non_fa_extensions.csv"), ["player_name"])
+    # 생년은 보완 파일이 먼저고, 거기 없는 선수만 가장 최근 계약에 적힌 값을 쓴다.
+    contracts = _csv("fa_contracts_v7.csv").dropna(subset=["player_id"])
+    contracts = contracts.sort_values("fa_year", kind="stable")
     births = _csv("player_birth_manual.csv")
-    assert data_loader.load_birth_lookup() == dict(
-        zip(births["player_id"], births["birth_year"], strict=True)
-    )
+    assert data_loader.load_birth_lookup() == {
+        **dict(zip(contracts["player_id"].astype(int), contracts["birth_year"], strict=True)),
+        **dict(zip(births["player_id"], births["birth_year"], strict=True)),
+    }
 
 
 def test_app_connection_is_read_only():
