@@ -383,11 +383,9 @@ def add_percentile_ranks(
 # --------------------------------------------------------------------------
 
 def resolve_age_at(
-    player_name: str,
     target_year: int,
-    fa_df: pd.DataFrame,
-    birth_by_id: dict[int, int] | None = None,
-    player_id: int | None = None,
+    birth_by_id: dict[int, int],
+    player_id: int,
 ) -> int | None:
     """생년이 알려진 선수만 나이를 돌려준다. 모르면 None.
 
@@ -397,24 +395,11 @@ def resolve_age_at(
     시즌이 20대 후반이다. isKoreanPlayer 필드는 전 레코드가 False라 국적 구분에도
     못 쓴다. 6년 오차면 prime_years_left가 뒤집히므로 결측으로 두는 편이 낫다.
 
-    출처는 두 곳이다.
-      1) data/fa_contracts_v4.csv의 birth_year (FA 계약 140건, 위키데이터로 교정함)
-      2) data/player_birth_manual.csv (수기 보완분)
+    이름이 아니라 player_id로만 찾는다. 같은 이름이 96쌍이라 이름으로 찾으면
+    다른 사람의 생년이 들어온다. 생년 출처는 DB의 player_births 테이블이다.
     """
-    # 이름이 아니라 player_id로 찾는다. 같은 이름이 96쌍이라 이름으로 붙이면
-    # 다른 사람의 생년이 들어온다.
-    if birth_by_id and player_id is not None:
-        birth = birth_by_id.get(int(player_id))
-        if birth:
-            return int(target_year - int(birth))
-
-    known = fa_df[fa_df["player_name"] == player_name]
-    if not known.empty and "birth_year" in known.columns:
-        birth = known.sort_values("fa_year")["birth_year"].dropna()
-        if len(birth):
-            return int(target_year - int(birth.iloc[-1]))
-
-    return None
+    birth = birth_by_id.get(player_id)
+    return None if birth is None else target_year - birth
 
 
 # --------------------------------------------------------------------------

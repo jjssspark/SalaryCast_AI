@@ -12,7 +12,7 @@
 ![Hitter](https://img.shields.io/badge/%ED%83%80%EC%9E%90%20R%C2%B2-0.627-2E7D32)
 ![Pitcher](https://img.shields.io/badge/%ED%88%AC%EC%88%98%20R%C2%B2-0.477-2E7D32)
 ![Contracts](https://img.shields.io/badge/FA%20%EA%B3%84%EC%95%BD-210%EA%B1%B4-4F8EF7)
-![Tests](https://img.shields.io/badge/pytest-53%20passed-2E7D32)
+![Tests](https://img.shields.io/badge/pytest-61%20passed-2E7D32)
 
 **[🔗 서비스 열기](https://stovelens-ai.streamlit.app/)** · [데모 영상](https://youtu.be/l_JfLIUhsrg) · [설계 결정](docs/ADR.md) · [트러블슈팅](TROUBLESHOOTING.md) · [회고](docs/portfolio/retrospective.md)
 
@@ -30,7 +30,7 @@
 | FA 계약 | 210건 (2014~2026) |
 | 학습 표본 | 타자 136명 / 투수 72명 |
 | 성능 (시간 순서 검증) | 타자 R² 0.627 · 평균 오차 3.26억 / 투수 R² 0.477 · 2.68억 |
-| 테스트 | pytest 53개 |
+| 테스트 | pytest 61개 |
 
 ### 목차
 
@@ -49,15 +49,15 @@
 
 ## 📸 스크린샷
 
-| 홈 화면 | FA 카드 호버 프로필 |
+| 홈 화면 | 초성 검색 |
 |---|---|
-| ![홈 화면](docs/images/01-home.jpg) | ![호버 팝업](docs/images/02-fa-hover-popup.jpg) |
+| ![홈 화면](docs/images/01-home.jpg) | ![초성 검색](docs/images/02-search.jpg) |
 
 | 타자 상세 (실제 vs 예측 비교) | 구단별 예상 제시가 |
 |---|---|
 | ![타자 상세](docs/images/03-hitter-detail.jpg) | ![구단별 제시가](docs/images/04-team-offers.jpg) |
 
-| 투수 상세 (고평가 판정) | 예측 근거 상세 |
+| 투수 상세 (FA 예정) | 예측 근거 |
 |---|---|
 | ![투수 상세](docs/images/05-pitcher-detail.jpg) | ![예측 근거](docs/images/06-key-factor-detail.jpg) |
 
@@ -395,7 +395,7 @@ flowchart TD
 |---|---|
 | [개발 산출물](output/deliverables/) | 요구사항 정의서, 기능 명세서, 테이블 정의서, 테스트 케이스, ERD, 구조도, 화면설계서, 일정표, 모델 측정 데이터 |
 | [설계 결정 (ADR)](docs/ADR.md) | 왜 이렇게 만들었는지 11건. 표본이 적다는 제약이 판단을 어떻게 갈랐는지 |
-| [트러블슈팅](TROUBLESHOOTING.md) | 문제 17건의 원본 기록. 증상·재현·원인·실패한 시도·검증까지 |
+| [트러블슈팅](TROUBLESHOOTING.md) | 문제 18건의 원본 기록. 증상·재현·원인·실패한 시도·검증까지 |
 | [트러블슈팅 (정리판)](docs/portfolio/troubleshooting.md) | 그중 15건을 읽기 좋게 줄인 것 |
 | [회고](docs/portfolio/retrospective.md) | 잘한 것, 아쉬운 것, 걱정했던 것과 실제로 일어난 것 |
 | [실험 리포트](output/reports/) | 섞는 비율·피처 수·최근 계약 가중치 등 설정을 고른 근거 |
