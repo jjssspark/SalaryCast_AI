@@ -11,5 +11,10 @@
 | [05_ERD.md](05_ERD.md) | 테이블 관계도 |
 | [06_시스템구조도.md](06_시스템구조도.md) | 전체 구조, 앱 안쪽 구조, 처리 순서 |
 | [07_화면설계서.pptx](07_화면설계서.pptx) | 화면 6개와 모바일 화면 |
+| [08_일정표_WBS.xlsx](08_일정표_WBS.xlsx) | 실제로 한 작업 20건과 날짜, 남은 일 6건 |
+| [09_모델측정데이터.xlsx](09_모델측정데이터.xlsx) | 계약 146건의 정답과 예측, 연도별 오차, 실험 기록 |
+
+API 정의서는 만들지 않았다. 이 프로젝트는 외부에 제공하는 API가 없고, 외부 서비스에서 데이터를 받는 부분은 기능 명세서의 외부 연동 시트에 적었다.
 
 설계할 때 고민한 내용은 [docs/ADR.md](../../docs/ADR.md)에 있다.
+문제를 찾고 고친 기록은 [TROUBLESHOOTING.md](../../TROUBLESHOOTING.md), 회고는 [docs/portfolio/retrospective.md](../../docs/portfolio/retrospective.md)에 있다.
