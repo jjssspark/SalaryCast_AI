@@ -22,8 +22,8 @@ def notebook_03() -> list[dict]:
     C.append(md("## 0. 환경 설정"))
     C.append(code(SETUP))
     C.append(code("""
-hitters = pd.read_csv(DATA / "hitter_training_v10.csv")
-pitchers = pd.read_csv(DATA / "pitcher_training_v10.csv")
+hitters = pd.read_csv(DATA / "hitter_training_v11.csv")
+pitchers = pd.read_csv(DATA / "pitcher_training_v11.csv")
 print(f"타자 {len(hitters)}명 · 투수 {len(pitchers)}명")
 """))
 
@@ -181,7 +181,7 @@ def notebook_04() -> list[dict]:
 
 02에서 만든 피처로 연평균 계약금을 예측한다.
 
-**평가 방법**: 표본이 타자 136명·투수 72명뿐이라 train/test를 한 번 나누면
+**평가 방법**: 표본이 타자 137명·투수 72명뿐이라 train/test를 한 번 나누면
 어떻게 쪼개느냐에 따라 점수가 크게 흔들린다.
 그래서 **5-fold 교차검증을 5회 반복한 OOF(Out-of-Fold) 예측**으로 평가한다.
 모든 선수가 '학습에 안 쓰인 상태'로 예측된다.
@@ -228,8 +228,8 @@ def prepare(csv_name, pct_cols, group_col):
             if c not in EXCLUDED and pd.api.types.is_numeric_dtype(engineered[c])]
     return engineered[cols].astype(float), y, cols, engineered
 
-X_h, y_h, cols_h, eng_h = prepare("hitter_training_v10.csv", HITTER_PCT_COLS, "position")
-X_p, y_p, cols_p, eng_p = prepare("pitcher_training_v10.csv", PITCHER_PCT_COLS, "pitcher_role")
+X_h, y_h, cols_h, eng_h = prepare("hitter_training_v11.csv", HITTER_PCT_COLS, "position")
+X_p, y_p, cols_p, eng_p = prepare("pitcher_training_v11.csv", PITCHER_PCT_COLS, "pitcher_role")
 
 print(f"타자 X {X_h.shape} / 투수 X {X_p.shape}")
 """))
@@ -584,8 +584,8 @@ display(offers[["team_name", "need", "win_now_score", "cap_space_score", "제시
 
 | 대상 | 최종 구성 | 시간 R² | 시간 MAE | 시간 편향 | 표본 |
 |---|---|---|---|---|---|
-| 타자 | ratio 단독(LightGBM+Ridge) · 전체 피처 · 반감기 3년 | 0.627 | 3.26억 | -0.70억 | 136명 |
-| 투수 | base 0.75 + ratio 0.25(XGBoost+Ridge) · 상위 25개 | 0.477 | 2.68억 | -0.40억 | 72명 |
+| 타자 | ratio 단독(LightGBM+Ridge) · 전체 피처 · 반감기 3년 | 0.628 | 3.21억 | -0.69억 | 137명 |
+| 투수 | base 0.75 + ratio 0.25(XGBoost+Ridge, XGBoost+LightGBM) · 상위 25개 | 0.492 | 2.64억 | -0.36억 | 72명 |
 
 노트북에서 만든 기본형의 수치는 7절 출력에 있다.
 그쪽은 무작위 K-fold라 채점 방식이 달라 위 표와 직접 비교하면 안 된다.

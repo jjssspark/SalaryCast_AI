@@ -7,7 +7,7 @@
 조회 방식과 동명이인 판정 규칙은 collect_player_birth.py 것을 그대로 쓴다.
 결과는 player_birth_manual.csv에 덧붙인다(기존 행은 건드리지 않는다).
 
-입력: data/fa_contracts_v7.csv, player_master.csv
+입력: data/fa_contracts_v8.csv, player_master.csv
 출력: data/player_birth_manual.csv (갱신)
 """
 
@@ -49,7 +49,7 @@ MANUAL_BIRTH = {
 
 
 def main() -> None:
-    fa = pd.read_csv(DATA / "fa_contracts_v7.csv", encoding="utf-8-sig")
+    fa = pd.read_csv(DATA / "fa_contracts_v8.csv", encoding="utf-8-sig")
     master = pd.read_csv(DATA / "player_master.csv", encoding="utf-8-sig")
     known = pd.read_csv(DATA / "player_birth_manual.csv", encoding="utf-8-sig")
 

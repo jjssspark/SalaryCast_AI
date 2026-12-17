@@ -7,7 +7,7 @@ CSV를 고치면 `python scripts/build_db.py`로 DB를 다시 만든다. 스키�
 
 | 파일 | 용도 | 생성 스크립트 |
 |------|------|---------------|
-| `fa_contracts_v7.csv` | FA 계약 실적 (Y값, 210건 · 2014~2026) | `add_player_ids.py` → `add_fa_2016_2017.py` → `add_fa_2014_2015.py` |
+| `fa_contracts_v8.csv` | FA 계약 실적 (Y값, 211건 · 2014~2026) | `add_player_ids.py` → `add_fa_2016_2017.py` → `add_fa_2014_2015.py` → `fix_choi_wonjun_contract.py` |
 | `future_fa_candidates_v2.csv` | 조사해서 확인한 FA 예정 선수 42명 | 수동 조사 + `scripts/add_player_ids.py` (player_id 부여) |
 | `fa_eligibility_estimated.csv` | 위 목록에 없는 현역의 FA 자격 연도 추정값 | `scripts/estimate_fa_eligibility.py` |
 | `non_fa_extensions.csv` | 비FA 다년계약. FA 계약과 섞지 않는다 | 수동 조사 |
@@ -16,7 +16,7 @@ CSV를 고치면 `python scripts/build_db.py`로 DB를 다시 만든다. 스키�
 | `player_photos.csv`, `player_photos_manual.csv` | 선수 사진. 수기가 API 위에 덮인다 | `scripts/build_season_stats_v3.py` / 수동 |
 | `player_birth_manual.csv` | 생년. 나이 피처의 근거 | `scripts/collect_player_birth.py`, `scripts/collect_birth_old_fa.py` |
 | `star_features_v2.csv` | MVP·골든글러브·국가대표 연도별 수상 | `scripts/collect_star_features.py` |
-| `hitter_training_v10.csv`, `pitcher_training_v10.csv` | 모델 학습 입력 (타자 136명 / 투수 72명) | `scripts/build_training_v8.py` |
+| `hitter_training_v11.csv`, `pitcher_training_v11.csv` | 모델 학습 입력 (타자 137명 / 투수 72명) | `scripts/build_training_v8.py` |
 | `teams.csv`, `position_need.csv` | 구단별 제시가 보정용 메타데이터 | 수동 작성 |
 | `naver_hitter_2010_2026_raw_v2.csv`, `naver_pitcher_2010_2026_raw_v2.csv` | 네이버 스포츠 API 원천 수집 (2010~2026) | `scripts/crawl_naver_v2.py` |
 
@@ -46,8 +46,9 @@ KBO에는 같은 이름이 많다. 마스터에 박건우가 4명, 김민수가 
 | `*_training_v8.csv` | 140건 | 2018~2026 |
 | `*_training_v9.csv` | 175건 | 2016~2026 |
 | `*_training_v10.csv` | 210건 | 2014~2026 |
+| `*_training_v11.csv` | 211건 | 2014~2026. 두 최원준의 계약을 나눔 |
 
-피처 구성은 셋 다 같다.
+피처 구성은 넷 다 같다.
 
 ## WAR가 없는 구간
 

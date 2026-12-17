@@ -73,10 +73,10 @@ def test_reference_tables_match_the_csv():
     _assert_same(eligibility, _csv("fa_eligibility_estimated.csv"), ["player_id"])
 
     # 생년은 선수당 하나만 저장한다. 계약마다 다르게 적힌 선수는 최근 계약 값이 남는다.
-    fa_csv = _csv("fa_contracts_v7.csv").dropna(subset=["player_id"]).sort_values("fa_year")
+    fa_csv = _csv("fa_contracts_v8.csv").dropna(subset=["player_id"]).sort_values("fa_year")
     fa_csv["birth_year"] = fa_csv.groupby("player_id")["birth_year"].transform("last")
     _assert_same(fa.dropna(subset=["player_id"]), fa_csv, ["player_id", "fa_year"])
-    assert len(fa) == len(_csv("fa_contracts_v7.csv"))
+    assert len(fa) == len(_csv("fa_contracts_v8.csv"))
 
 
 def test_player_tables_match_the_csv():
@@ -88,7 +88,7 @@ def test_player_tables_match_the_csv():
     )
     _assert_same(data_loader.load_extensions(), _csv("non_fa_extensions.csv"), ["player_name"])
     # 생년은 보완 파일이 먼저고, 거기 없는 선수만 가장 최근 계약에 적힌 값을 쓴다.
-    contracts = _csv("fa_contracts_v7.csv").dropna(subset=["player_id"])
+    contracts = _csv("fa_contracts_v8.csv").dropna(subset=["player_id"])
     contracts = contracts.sort_values("fa_year", kind="stable")
     births = _csv("player_birth_manual.csv")
     assert data_loader.load_birth_lookup() == {
