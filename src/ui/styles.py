@@ -75,6 +75,11 @@ footer{display:none!important}
 [data-testid="stExpander"] summary:hover{color:var(--chalk)}
 [data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:4px}
 
+/* Streamlit 기본 링크 스타일(파란색, 밑줄)이 클래스 하나짜리 규칙을 이긴다 */
+[data-testid="stMarkdownContainer"] :is(a.brand,a.tile,a.rline,a.it){color:var(--chalk);text-decoration:none}
+[data-testid="stMarkdownContainer"] a.backlink{color:var(--dim);text-decoration:none}
+[data-testid="stMarkdownContainer"] a.backlink:hover{color:var(--chalk)}
+
 /* ─── 헤더 ─── */
 .appbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0 6px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--chalk)}
@@ -220,7 +225,8 @@ footer{display:none!important}
   color:var(--led);margin-top:8px;font-variant-numeric:tabular-nums;text-shadow:0 0 26px rgba(255,211,77,.55)}
 
 /* ─── 선수 히어로 ─── */
-.phero{position:relative;overflow:hidden;border-radius:6px;margin-top:6px;
+/* 위 여백 중 16px은 Streamlit이 앞 블록에 넣는 -16px을 되돌리는 값 */
+.phero{position:relative;overflow:hidden;border-radius:6px;margin-top:26px;
   border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;
   min-height:240px;animation:wipe 1s var(--ease) both}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -247,7 +253,7 @@ footer{display:none!important}
 .stars{color:var(--led);letter-spacing:.14em}
 
 /* ─── 패널 ─── */
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;align-items:start}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:start}
 .pane{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:30px 28px}
 .pane-t{display:flex;align-items:baseline;gap:10px;margin-bottom:24px;flex-wrap:wrap}
 .pane-t b{font-size:.62rem;font-weight:800;letter-spacing:.22em;color:var(--dimmer)}
