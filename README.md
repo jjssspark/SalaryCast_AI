@@ -12,7 +12,7 @@
 ![Hitter](https://img.shields.io/badge/%ED%83%80%EC%9E%90%20R%C2%B2-0.627-2E7D32)
 ![Pitcher](https://img.shields.io/badge/%ED%88%AC%EC%88%98%20R%C2%B2-0.477-2E7D32)
 ![Contracts](https://img.shields.io/badge/FA%20%EA%B3%84%EC%95%BD-210%EA%B1%B4-4F8EF7)
-![Tests](https://img.shields.io/badge/pytest-42%20passed-2E7D32)
+![Tests](https://img.shields.io/badge/pytest-53%20passed-2E7D32)
 
 **[🔗 서비스 열기](https://stovelens-ai.streamlit.app/)** · [데모 영상](https://youtu.be/l_JfLIUhsrg) · [설계 결정](docs/ADR.md) · [트러블슈팅](TROUBLESHOOTING.md) · [회고](docs/portfolio/retrospective.md)
 
@@ -30,7 +30,7 @@
 | FA 계약 | 210건 (2014~2026) |
 | 학습 표본 | 타자 136명 / 투수 72명 |
 | 성능 (시간 순서 검증) | 타자 R² 0.627 · 평균 오차 3.26억 / 투수 R² 0.477 · 2.68억 |
-| 테스트 | pytest 42개 |
+| 테스트 | pytest 53개 |
 
 ### 목차
 
@@ -71,6 +71,7 @@ SalaryCast_AI/
 │   └── app.py                 # Streamlit 엔트리포인트 (얇은 라우팅만 담당)
 ├── src/                        # 앱 핵심 로직 모듈
 │   ├── data_loader.py          # 데이터/모델 로딩 (+ 실패 시 에러 핸들링)
+│   ├── db.py                   # SQLite 조회 (읽기 전용)
 │   ├── features.py             # 피처 엔지니어링 (학습·서빙 공용)
 │   ├── predict.py              # 연봉 예측, 표본 부족 판정
 │   ├── serving.py              # 카드 한 장에 필요한 값 조립 + 구단별 제시가
@@ -78,11 +79,13 @@ SalaryCast_AI/
 │   ├── league.py, search.py    # 리그 기준 분포, 이름·초성 검색
 │   └── ui/                     # 화면 렌더링 (홈/검색/상세 페이지, 스타일)
 ├── tests/                       # pytest 단위 테스트
-├── data/                        # 원본·정제·학습용 CSV
+├── db/schema.sql                # 서비스 DB 스키마 (테이블 14개)
+├── data/                        # 원본·정제·학습용 CSV, 서비스 DB(salarycast.db)
 ├── models/                      # 학습된 모델(.pkl)
 ├── notebooks/                    # 데이터 확인·전처리·EDA·모델 학습 노트북
 ├── docs/                         # 설계 결정(ADR), 포트폴리오 문서
 ├── output/reports/               # 실험 리포트
+├── output/deliverables/          # 요구사항·기능·테이블 정의서, ERD, 화면설계서 등
 └── scripts/                      # 수집·학습·실험 스크립트
 ```
 
@@ -255,6 +258,7 @@ v8은 시간 순서로 재면 거의 모든 해를 낮게 불렀습니다(타자
 |------|------|------|
 | 언어 | Python 3.13 | 데이터 수집·모델링·서비스를 한 언어로 끊김 없이 연결 |
 | 데이터 처리 | pandas, numpy | 시즌 스탯·FA 계약 데이터의 표 형태 가공에 표준 |
+| DB | SQLite | 앱은 읽기만 하고 데이터가 2MB라 DB 서버가 필요 없음. 외래키와 제약조건으로 잘못된 데이터를 막음 ([ADR-11](docs/ADR.md) 참고) |
 | 머신러닝 | scikit-learn, XGBoost, LightGBM, SHAP | 선형회귀 베이스라인 → 트리 앙상블로 단계적 고도화, SHAP으로 예측 근거 설명 |
 | 웹 서비스 | Streamlit, Plotly | 파이썬 모델 코드와 분리된 API 서버 없이 바로 시연 서비스로 연결 ([ADR-06](docs/ADR.md) 참고) |
 | 데이터 수집 | requests | 네이버 스포츠 API와 위키백과·위키데이터를 직접 호출. 위키는 HTML 대신 원문(wikitext)을 받아 정규식으로 읽음 — 렌더링된 문서보다 구조가 덜 흔들림 |
@@ -279,6 +283,14 @@ pip install -r requirements.txt
 
 ```bash
 streamlit run app/app.py
+```
+
+### DB 다시 만들기
+
+`data/*.csv`를 고쳤을 때만 필요하다. 만들어진 DB는 저장소에 들어 있다.
+
+```bash
+python scripts/build_db.py
 ```
 
 ### 테스트 실행
@@ -330,7 +342,7 @@ flowchart TD
 
     subgraph models["산출물 (models/, data/)"]
         pkl[("hitter_v9_*.pkl<br/>pitcher_v9_*.pkl")]
-        csv[("hitter_training_v10.csv<br/>pitcher_training_v10.csv")]
+        db[("salarycast.db<br/>SQLite · 테이블 14개")]
     end
 
     subgraph runtime["런타임 (app/, src/)"]
@@ -344,16 +356,16 @@ flowchart TD
 
     naver --> collect --> fa --> agg --> train
     train --> pkl
-    agg --> csv
+    agg --> db
     pkl --> predict
-    csv --> predict
+    db --> offers
     app --> ui
     ui --> predict --> offers --> ui
     user <--> app
 ```
 
 - **개발 환경**: 수집·학습은 `scripts/`가 담당하고, `notebooks/`는 그 결과를 읽어 과정을 보여준다(읽기 전용).
-- **배포 환경**: Streamlit 앱은 `models/`, `data/`에 이미 커밋된 학습 결과물(.pkl/.csv)만 읽는다 — 배포 서버에서 재학습하지 않는다. 네이버 API는 `scripts/`의 오프라인 수집 단계에서만 호출한다. 선수 사진도 `data/player_photos.csv`로 미리 받아 두므로 앱 실행 중 외부 호출은 없다.
+- **배포 환경**: Streamlit 앱은 `models/`, `data/`에 이미 커밋된 학습 결과물(.pkl)과 서비스 DB(.db)만 읽는다 — 배포 서버에서 재학습하지 않는다. 네이버 API는 `scripts/`의 오프라인 수집 단계에서만 호출한다. 선수 사진 주소도 미리 받아 DB에 넣어 두므로 앱 서버가 실행 중에 외부 API를 부르지 않는다.
 
 ---
 
@@ -369,7 +381,7 @@ flowchart TD
 - 마스터가 투수 67명을 타자로 분류하고 있었다. 타자·투수 양쪽 테이블에 잡힌 선수를 시즌 수로 갈랐는데 동점이 나면 정렬 순서가 결정했다. 박영현·김서현 같은 마무리가 타자 모델로 예측되고 있었다 (TS-014).
 - 조사한 FA 예정 명단은 42명뿐이라 나머지 현역은 "내년에 FA가 온다고 가정"한 값을 받았다. 데뷔 연도와 뛴 시즌 수로 자격 연도를 추정해 채우고, 화면에 "FA 예상(추정)"으로 표시한다. 조사값과 추정값은 파일을 나눠 둔다.
 
-**설계 결정 요약** ([전체 10건 →](docs/ADR.md))
+**설계 결정 요약** ([전체 11건 →](docs/ADR.md))
 - 투수 역할(SP/SU/CL)은 표본이 너무 적어 모델 3개로 쪼개는 대신 단일 피처로 통합했다. 반대로 타자와 투수는 데이터셋부터 나눴다. 같은 제약이 통합과 분리라는 반대 답으로 갈렸다.
 - 총액·계약기간 등 정답을 흘리는 컬럼을 학습 피처에서 뺐다. 넣으면 점수는 오르지만 계약 전에는 알 수 없는 값이다.
 - 성능 기준을 무작위 교차검증에서 시간 순서 검증으로 바꿨다. 그러자 안 보이던 과소예측 편향이 드러났고, 그걸 고치려다 예측 구조 자체가 바뀌었다.
@@ -381,9 +393,10 @@ flowchart TD
 
 | 문서 | 내용 |
 |---|---|
-| [설계 결정 (ADR)](docs/ADR.md) | 왜 이렇게 만들었는지 10건. 표본이 적다는 제약이 판단을 어떻게 갈랐는지 |
-| [트러블슈팅](TROUBLESHOOTING.md) | 문제 15건의 원본 기록. 증상·재현·원인·실패한 시도·검증까지 |
-| [트러블슈팅 (정리판)](docs/portfolio/troubleshooting.md) | 같은 15건을 읽기 좋게 줄인 것 |
+| [개발 산출물](output/deliverables/) | 요구사항 정의서, 기능 명세서, 테이블 정의서, 테스트 케이스, ERD, 구조도, 화면설계서, 일정표, 모델 측정 데이터 |
+| [설계 결정 (ADR)](docs/ADR.md) | 왜 이렇게 만들었는지 11건. 표본이 적다는 제약이 판단을 어떻게 갈랐는지 |
+| [트러블슈팅](TROUBLESHOOTING.md) | 문제 17건의 원본 기록. 증상·재현·원인·실패한 시도·검증까지 |
+| [트러블슈팅 (정리판)](docs/portfolio/troubleshooting.md) | 그중 15건을 읽기 좋게 줄인 것 |
 | [회고](docs/portfolio/retrospective.md) | 잘한 것, 아쉬운 것, 걱정했던 것과 실제로 일어난 것 |
 | [실험 리포트](output/reports/) | 섞는 비율·피처 수·최근 계약 가중치 등 설정을 고른 근거 |
 | [데이터 설명](data/README.md) | 파일별 출처와 버전 이력 |
