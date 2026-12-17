@@ -15,7 +15,7 @@ DATA = Path("data")
 
 
 def _csv(name: str) -> pd.DataFrame:
-    return pd.read_csv(DATA / name, encoding="utf-8-sig")
+    return pd.read_csv(DATA / name, encoding="utf-8-sig", float_precision="round_trip")
 
 
 def _assert_same(actual: pd.DataFrame, expected: pd.DataFrame, keys: list[str]) -> None:

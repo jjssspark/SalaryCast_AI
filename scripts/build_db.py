@@ -47,7 +47,7 @@ FORMER_TEAMS = {"SK": ("SK 와이번스", "SSG"), "넥센": ("넥센 히어로�
 
 
 def _read(name: str) -> pd.DataFrame:
-    return pd.read_csv(DATA / name, encoding="utf-8-sig")
+    return pd.read_csv(DATA / name, encoding="utf-8-sig", float_precision="round_trip")
 
 
 def _insert(db: sqlite3.Connection, table: str, frame: pd.DataFrame) -> None:
