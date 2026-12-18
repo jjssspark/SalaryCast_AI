@@ -19,9 +19,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import streamlit as st  # noqa: E402
 
+from src.cache_refresh import clear_cache_if_files_changed  # noqa: E402
 from src.data_loader import (  # noqa: E402
     DataLoadError,
-    clear_cache_if_files_changed,
     load_awards,
     load_birth_lookup,
     load_data,

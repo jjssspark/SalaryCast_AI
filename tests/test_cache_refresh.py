@@ -7,13 +7,13 @@
 
 import streamlit as st
 
-from src import data_loader
+from src import cache_refresh
 
 
 def test_cache_is_cleared_only_when_files_change(monkeypatch, tmp_path):
     db_file = tmp_path / "salarycast.db"
     db_file.write_bytes(b"old")
-    monkeypatch.setattr(data_loader, "watched_files", lambda: [db_file])
+    monkeypatch.setattr(cache_refresh, "watched_files", lambda: [db_file])
 
     calls = []
 
@@ -22,12 +22,12 @@ def test_cache_is_cleared_only_when_files_change(monkeypatch, tmp_path):
         calls.append(1)
         return len(calls)
 
-    data_loader.clear_cache_if_files_changed()
+    cache_refresh.clear_cache_if_files_changed()
     assert load() == 1
 
-    data_loader.clear_cache_if_files_changed()
+    cache_refresh.clear_cache_if_files_changed()
     assert load() == 1, "파일이 그대로인데 캐시를 비웠다"
 
     db_file.write_bytes(b"new data")
-    data_loader.clear_cache_if_files_changed()
+    cache_refresh.clear_cache_if_files_changed()
     assert load() == 2, "파일이 바뀌었는데 예전 값을 돌려준다"
