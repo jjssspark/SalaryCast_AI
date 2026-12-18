@@ -21,6 +21,7 @@ import streamlit as st  # noqa: E402
 
 from src.data_loader import (  # noqa: E402
     DataLoadError,
+    clear_cache_if_files_changed,
     load_awards,
     load_birth_lookup,
     load_data,
@@ -87,6 +88,7 @@ def main() -> None:
     placeholder.markdown(ui.splash(), unsafe_allow_html=True)
 
     try:
+        clear_cache_if_files_changed()
         context = build_context()
     except DataLoadError as error:
         placeholder.empty()
