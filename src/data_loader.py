@@ -29,6 +29,29 @@ class DataLoadError(Exception):
     """데이터/모델 파일 로드 실패 시 발생. 사용자 친화적 메시지를 담는다."""
 
 
+def watched_files() -> list[Path]:
+    return [db.DB_PATH, *sorted(MODELS.glob("*.pkl"))]
+
+
+@st.cache_resource
+def _loaded_files() -> dict:
+    return {"stamp": None}
+
+
+def clear_cache_if_files_changed() -> None:
+    """DB나 모델 파일이 바뀌었으면 모든 캐시를 비운다.
+
+    캐시는 함수 코드가 바뀔 때만 새로 계산한다. 배포 서버는 새 커밋을 받아도
+    프로세스를 그대로 두기 때문에, 데이터만 고친 커밋은 예전 값을 계속 보여줬다.
+    """
+    stamp = tuple((f.name, f.stat().st_size, f.stat().st_mtime_ns) for f in watched_files())
+    if _loaded_files()["stamp"] == stamp:
+        return
+    st.cache_data.clear()
+    st.cache_resource.clear()
+    _loaded_files()["stamp"] = stamp
+
+
 def _query(sql: str, run=db.query) -> pd.DataFrame:
     try:
         return run(sql)
