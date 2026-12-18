@@ -9,10 +9,10 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.59-FF4B4B?logo=streamlit&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-![Hitter](https://img.shields.io/badge/%ED%83%80%EC%9E%90%20R%C2%B2-0.627-2E7D32)
-![Pitcher](https://img.shields.io/badge/%ED%88%AC%EC%88%98%20R%C2%B2-0.477-2E7D32)
-![Contracts](https://img.shields.io/badge/FA%20%EA%B3%84%EC%95%BD-210%EA%B1%B4-4F8EF7)
-![Tests](https://img.shields.io/badge/pytest-61%20passed-2E7D32)
+![Hitter](https://img.shields.io/badge/%ED%83%80%EC%9E%90%20R%C2%B2-0.628-2E7D32)
+![Pitcher](https://img.shields.io/badge/%ED%88%AC%EC%88%98%20R%C2%B2-0.492-2E7D32)
+![Contracts](https://img.shields.io/badge/FA%20%EA%B3%84%EC%95%BD-211%EA%B1%B4-4F8EF7)
+![Tests](https://img.shields.io/badge/pytest-62%20passed-2E7D32)
 
 **[🔗 서비스 열기](https://stovelens-ai.streamlit.app/)** · [데모 영상](https://youtu.be/l_JfLIUhsrg) · [설계 결정](docs/ADR.md) · [트러블슈팅](TROUBLESHOOTING.md) · [회고](docs/portfolio/retrospective.md)
 
@@ -20,17 +20,17 @@
 
 ---
 
-네이버 스포츠에서 2010~2026년 KBO 시즌 기록을 모으고, FA 계약 210건을 직접 대조해
+네이버 스포츠에서 2010~2026년 KBO 시즌 기록을 모으고, FA 계약 211건을 직접 대조해
 정답 데이터를 만들었습니다. 타자와 투수 모델을 따로 학습하고, 과거로만 학습해 다음 해를
 맞히는 조건으로 성능을 잽니다.
 
 | 항목 | 값 |
 |---|---|
 | 시즌 기록 | 2010~2026 · 17시즌 · 선수 2,012명 |
-| FA 계약 | 210건 (2014~2026) |
-| 학습 표본 | 타자 136명 / 투수 72명 |
-| 성능 (시간 순서 검증) | 타자 R² 0.627 · 평균 오차 3.26억 / 투수 R² 0.477 · 2.68억 |
-| 테스트 | pytest 61개 |
+| FA 계약 | 211건 (2014~2026) |
+| 학습 표본 | 타자 137명 / 투수 72명 |
+| 성능 (시간 순서 검증) | 타자 R² 0.628 · 평균 오차 3.21억 / 투수 R² 0.492 · 2.64억 |
+| 테스트 | pytest 62개 |
 
 ### 목차
 
@@ -97,7 +97,7 @@ SalaryCast_AI/
 - 네이버 스포츠 API에서 KBO 선수 시즌 통계 수집 (2010~2026 · 17시즌, 선수 2,012명 — 타자 955 / 투수 1,057)
 - 정렬 기준 여러 개로 순회 + 페이지네이션 — 한 기준만 쓰면 출전이 적은 선수가 통째로 빠짐 (TS-001)
 - 진행 중인 2026 시즌은 누적 스탯을 시즌 환산해서 사용
-- FA 계약 금액은 위키백과 원문(wikitext)에서 추출 (210건, 2014~2026). 요약본은 원소속과 계약 구단을 뭉개서 원문만 사용
+- FA 계약 금액은 위키백과 원문(wikitext)에서 추출 (211건, 2014~2026). 요약본은 원소속과 계약 구단을 뭉개서 원문만 사용
 
 ### 2. 학습 데이터 생성
 - FA 계약 연도 기준 **직전 3개년 시즌 통계** 집계
@@ -124,7 +124,7 @@ SalaryCast_AI/
 
 ## 📈 모델 성능
 
-표본이 적어(타자 136명·투수 72명) 단일 train/test 분할 대신 **5-fold 교차검증을 5회 반복한 OOF(Out-of-Fold)** 예측으로 평가했습니다. 연봉은 log 변환 후 학습해 큰 값 쪽으로 쏠리는 것을 완화했고, **지표는 다시 억 원 단위로 되돌려** 계산했습니다. 로그 공간의 R²는 실제 오차 감각과 다릅니다.
+표본이 적어(타자 137명·투수 72명) 단일 train/test 분할 대신 **5-fold 교차검증을 5회 반복한 OOF(Out-of-Fold)** 예측으로 평가했습니다. 연봉은 log 변환 후 학습해 큰 값 쪽으로 쏠리는 것을 완화했고, **지표는 다시 억 원 단위로 되돌려** 계산했습니다. 로그 공간의 R²는 실제 오차 감각과 다릅니다.
 
 ### 두 가지로 잽니다
 
@@ -132,8 +132,10 @@ SalaryCast_AI/
 
 | 대상 | 최종 모델 (v9) | 시간 R² | 시간 MAE | 시간 편향 | 무작위 R² | 표본 |
 |---|---|---|---|---|---|---|
-| 타자 | ratio 단독 (LightGBM+Ridge) · 피처 54개 · 반감기 3년 | 0.627 | 3.26억 | -0.70억 | 0.724 | 136명 |
-| 투수 | base 0.75 + ratio 0.25 · 피처 상위 25개 | 0.477 | 2.68억 | -0.40억 | 0.712 | 72명 |
+| 타자 | ratio 단독 (LightGBM+Ridge) · 피처 54개 · 반감기 3년 | 0.628 | 3.21억 | -0.69억 | 0.732 | 137명 |
+| 투수 | base 0.75 + ratio 0.25 · 피처 상위 25개 | 0.492 | 2.64억 | -0.36억 | 0.700 | 72명 |
+
+2026-12-17에 이름이 같은 두 선수의 계약을 바로잡고 다시 학습한 값입니다(TS-019). 바로 아래 비교값과 접어 둔 실험 기록은 그 전인 계약 210건 기준입니다.
 
 베이스라인은 확실히 넘습니다 — 중앙값 고정 예측은 R²가 음수(타자 -0.019 / 투수 -0.174)고, WAR 3년 합 단일회귀는 0.284 / 0.385입니다.
 
@@ -315,7 +317,7 @@ notebooks/04_model_train.ipynb     — 모델 7종 비교 → 블렌딩 → 서�
 ```
 
 노트북은 `scripts/gen_notebooks.py`가 만든다. 직접 편집하지 않고 생성 스크립트를 고친다.
-학습셋은 v10, 계약은 210건 기준이다.
+학습셋은 v11, 계약은 211건 기준이다.
 
 04는 수업에서 배운 기법으로 기본형을 만들어 무작위 K-fold로 재고, 마지막에 배포
 모델(v9)이 여기서 무엇을 더했는지와 시간 순서 성능을 `models/*_v9_meta.pkl`에서
@@ -335,7 +337,7 @@ flowchart TD
 
     subgraph offline["오프라인 파이프라인 (scripts/)"]
         collect["시즌 통계 수집<br/>타자 / 투수 분리"]
-        fa["FA 계약 데이터 매핑<br/>210건 · player_id 기준"]
+        fa["FA 계약 데이터 매핑<br/>211건 · player_id 기준"]
         agg["직전 3개년 통계 집계<br/>+ 스타성 · 투수역할 · 리그 백분위"]
         train["모델 학습<br/>블렌딩 + 시장 수준 대비 비율 혼합"]
     end
@@ -395,7 +397,7 @@ flowchart TD
 |---|---|
 | [개발 산출물](output/deliverables/) | 요구사항 정의서, 기능 명세서, 테이블 정의서, 테스트 케이스, ERD, 구조도, 화면설계서, 일정표, 모델 측정 데이터 |
 | [설계 결정 (ADR)](docs/ADR.md) | 왜 이렇게 만들었는지 11건. 표본이 적다는 제약이 판단을 어떻게 갈랐는지 |
-| [트러블슈팅](TROUBLESHOOTING.md) | 문제 18건의 원본 기록. 증상·재현·원인·실패한 시도·검증까지 |
+| [트러블슈팅](TROUBLESHOOTING.md) | 문제 19건의 원본 기록. 증상·재현·원인·실패한 시도·검증까지 |
 | [트러블슈팅 (정리판)](docs/portfolio/troubleshooting.md) | 그중 15건을 읽기 좋게 줄인 것 |
 | [회고](docs/portfolio/retrospective.md) | 잘한 것, 아쉬운 것, 걱정했던 것과 실제로 일어난 것 |
 | [실험 리포트](output/reports/) | 섞는 비율·피처 수·최근 계약 가중치 등 설정을 고른 근거 |
