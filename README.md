@@ -12,7 +12,7 @@
 ![Hitter](https://img.shields.io/badge/%ED%83%80%EC%9E%90%20R%C2%B2-0.628-2E7D32)
 ![Pitcher](https://img.shields.io/badge/%ED%88%AC%EC%88%98%20R%C2%B2-0.492-2E7D32)
 ![Contracts](https://img.shields.io/badge/FA%20%EA%B3%84%EC%95%BD-211%EA%B1%B4-4F8EF7)
-![Tests](https://img.shields.io/badge/pytest-62%20passed-2E7D32)
+![Tests](https://img.shields.io/badge/pytest-63%20passed-2E7D32)
 
 **[🔗 서비스 열기](https://stovelens-ai.streamlit.app/)** · [데모 영상](https://youtu.be/l_JfLIUhsrg) · [설계 결정](docs/ADR.md) · [트러블슈팅](TROUBLESHOOTING.md) · [회고](docs/portfolio/retrospective.md)
 
@@ -30,7 +30,7 @@
 | FA 계약 | 211건 (2014~2026) |
 | 학습 표본 | 타자 137명 / 투수 72명 |
 | 성능 (시간 순서 검증) | 타자 R² 0.628 · 평균 오차 3.21억 / 투수 R² 0.492 · 2.64억 |
-| 테스트 | pytest 62개 |
+| 테스트 | pytest 63개 |
 
 ### 목차
 
@@ -397,7 +397,7 @@ flowchart TD
 |---|---|
 | [개발 산출물](output/deliverables/) | 요구사항 정의서, 기능 명세서, 테이블 정의서, 테스트 케이스, ERD, 구조도, 화면설계서, 일정표, 모델 측정 데이터 |
 | [설계 결정 (ADR)](docs/ADR.md) | 왜 이렇게 만들었는지 11건. 표본이 적다는 제약이 판단을 어떻게 갈랐는지 |
-| [트러블슈팅](TROUBLESHOOTING.md) | 문제 19건의 원본 기록. 증상·재현·원인·실패한 시도·검증까지 |
+| [트러블슈팅](TROUBLESHOOTING.md) | 문제 20건의 원본 기록. 증상·재현·원인·실패한 시도·검증까지 |
 | [트러블슈팅 (정리판)](docs/portfolio/troubleshooting.md) | 그중 15건을 읽기 좋게 줄인 것 |
 | [회고](docs/portfolio/retrospective.md) | 잘한 것, 아쉬운 것, 걱정했던 것과 실제로 일어난 것 |
 | [실험 리포트](output/reports/) | 섞는 비율·피처 수·최근 계약 가중치 등 설정을 고른 근거 |
