@@ -1901,3 +1901,11 @@ ImportError: cannot import name 'clear_cache_if_files_changed' from 'src.data_lo
 캐시가 무엇을 보고 새로 계산하는지 알아야 한다. 그리고 배포 방식이 로컬 실행과 다를 수
 있으니, 배포 서버처럼 모듈을 다시 읽지 않는 상태로도 확인하고 머지해야 한다. 코드를 보는 캐시에 파일 데이터를 넣으면
 파일이 바뀐 걸 모른다.
+
+### 재발 사례 (2026-12-20)
+
+PR #7에서 `src/ui/styles.py`에 시즌 기록 표 칸 여백(`.stable th+th,.stable td+td{padding-left:14px}`)을
+넣고 머지했다. CI는 통과했고 main 배포도 끝났는데, 배포 앱 페이지의 style 태그를 확인하니
+`.stable` 규칙은 예전 그대로였고 `padding-left:14px`가 없었다. 2분 뒤 다시 열어도 같았다.
+이번에는 에러가 안 나고 화면만 예전 그대로라서 더 알아채기 어렵다. 기존 모듈만 고친 변경은
+배포 뒤에 반드시 앱 화면에서 직접 확인하고, 반영이 안 됐으면 Streamlit Cloud 관리 화면에서 앱을 재시작한다.
