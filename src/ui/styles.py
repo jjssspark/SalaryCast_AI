@@ -379,6 +379,8 @@ footer{display:none!important}
 .stable td{font-size:.84rem;font-weight:700;color:var(--chalk);text-align:right;
   padding:11px 0;border-top:1px solid var(--line);white-space:nowrap}
 .stable tbody tr:first-child td{color:var(--led)}
+/* 칸 사이 여백이 없으면 좁은 화면에서 숫자끼리 붙는다. 여백만큼 표가 넓어지면 위의 가로 스크롤이 동작한다 */
+.stable th+th,.stable td+td{padding-left:14px}
 
 .basis{margin-top:16px;font-size:.73rem;color:var(--dimmer);line-height:1.75}
 .basis b{color:var(--dim)}
