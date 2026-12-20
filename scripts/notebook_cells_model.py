@@ -22,8 +22,8 @@ def notebook_03() -> list[dict]:
     C.append(md("## 0. 환경 설정"))
     C.append(code(SETUP))
     C.append(code("""
-hitters = pd.read_csv(DATA / "hitter_training_v11.csv")
-pitchers = pd.read_csv(DATA / "pitcher_training_v11.csv")
+hitters = pd.read_csv(DATA / "hitter_training_v12.csv")
+pitchers = pd.read_csv(DATA / "pitcher_training_v12.csv")
 print(f"타자 {len(hitters)}명 · 투수 {len(pitchers)}명")
 """))
 
@@ -228,8 +228,8 @@ def prepare(csv_name, pct_cols, group_col):
             if c not in EXCLUDED and pd.api.types.is_numeric_dtype(engineered[c])]
     return engineered[cols].astype(float), y, cols, engineered
 
-X_h, y_h, cols_h, eng_h = prepare("hitter_training_v11.csv", HITTER_PCT_COLS, "position")
-X_p, y_p, cols_p, eng_p = prepare("pitcher_training_v11.csv", PITCHER_PCT_COLS, "pitcher_role")
+X_h, y_h, cols_h, eng_h = prepare("hitter_training_v12.csv", HITTER_PCT_COLS, "position")
+X_p, y_p, cols_p, eng_p = prepare("pitcher_training_v12.csv", PITCHER_PCT_COLS, "pitcher_role")
 
 print(f"타자 X {X_h.shape} / 투수 X {X_p.shape}")
 """))

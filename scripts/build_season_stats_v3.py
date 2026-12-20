@@ -106,9 +106,14 @@ def extract_position(profile_raw) -> str | None:
     if not isinstance(profile_raw, str) or not profile_raw.strip():
         return None
     try:
-        return json.loads(profile_raw).get("position") or None
+        position = json.loads(profile_raw).get("position") or None
     except json.JSONDecodeError:
         return None
+    # 은퇴 후 지도자가 된 선수는 네이버가 포지션 자리에 "2군 투수코치" 같은 직함을 준다.
+    # 비워 두면 아래에서 출전 기록으로 투수/야수를 채운다.
+    if position and ("코치" in position or "감독" in position):
+        return None
+    return position
 
 
 def season_completion_ratio(raw_hitters: pd.DataFrame) -> pd.Series:

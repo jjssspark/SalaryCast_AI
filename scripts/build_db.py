@@ -36,7 +36,7 @@ SOURCES = (
     "star_features_v2.csv",
     "hitter_season_stats_2010_2026_v4.csv",
     "pitcher_season_stats_2010_2026_v4.csv",
-    "fa_contracts_v8.csv",
+    "fa_contracts_v9.csv",
     "non_fa_extensions.csv",
     "future_fa_candidates_v2.csv",
     "fa_eligibility_estimated.csv",
@@ -134,7 +134,7 @@ def _births() -> pd.DataFrame:
     known = _read("player_birth_manual.csv")[
         ["player_id", "birth_year", "source", "confidence"]
     ]
-    contracts = _read("fa_contracts_v8.csv").dropna(subset=["player_id"])
+    contracts = _read("fa_contracts_v9.csv").dropna(subset=["player_id"])
     contracts = contracts.astype({"player_id": int}).sort_values("fa_year", kind="stable")
     distinct = contracts.drop_duplicates(["player_id", "birth_year"])
     for row in distinct[distinct["player_id"].duplicated()].itertuples():
@@ -162,7 +162,7 @@ def _load_seasons(db: sqlite3.Connection, team_ids: dict[str, int]) -> None:
 
 
 def _load_contracts(db: sqlite3.Connection, team_ids: dict[str, int]) -> None:
-    fa = _read("fa_contracts_v8.csv")
+    fa = _read("fa_contracts_v9.csv")
     _insert(db, "fa_contracts", pd.DataFrame({
         "player_id": fa["player_id"].astype("Int64"),
         "unmatched_player_name": fa["player_name"].where(fa["player_id"].isna()),
