@@ -40,7 +40,7 @@ raw_old = pd.read_csv(DATA / "naver_hitter_2013_2026_raw_all.csv")
 raw_new = pd.read_csv(DATA / "naver_hitter_2013_2026_raw_v2.csv")
 seasons_h = pd.read_csv(DATA / "hitter_season_stats_2010_2026_v4.csv")
 seasons_p = pd.read_csv(DATA / "pitcher_season_stats_2010_2026_v4.csv")
-fa = pd.read_csv(DATA / "fa_contracts_v8.csv")
+fa = pd.read_csv(DATA / "fa_contracts_v9.csv")
 
 for label, frame in [("타자 원본(구)", raw_old), ("타자 원본(신)", raw_new),
                      ("타자 시즌스탯 v4", seasons_h), ("투수 시즌스탯 v4", seasons_p),
@@ -145,14 +145,14 @@ print("소수의 대형 계약이 평균을 끌어올린다. 03에서 로그 변
 - 결측은 비율 스탯에 몰려 있고, 타석이 극히 적은 시즌에서 생긴다
 - 타깃은 211건이고 **오른쪽으로 크게 치우친 분포**다 → 로그 변환 검토 대상
 
-다음: `02_preprocessing.ipynb` — 이 데이터로 학습셋 v11을 만든다.
+다음: `02_preprocessing.ipynb` — 이 데이터로 학습셋 v12를 만든다.
 """))
     return C
 
 
 def notebook_02() -> list[dict]:
     C = [md("""
-# 02. 전처리 — 학습셋 v11 만들기
+# 02. 전처리 — 학습셋 v12 만들기
 
 01에서 확인한 데이터를 모델이 먹을 수 있는 형태로 바꾼다.
 
@@ -200,15 +200,15 @@ if len(changed):
 """))
 
     C.append(md("""
-## 2. 학습셋 v11 로드
+## 2. 학습셋 v12 로드
 
 3년 집계는 `scripts/build_training_v8.py`가 만든다.
 FA 직전 3시즌을 평균·합으로 접고, 부상 등으로 시즌이 비면 있는 시즌만 쓴다.
 여기서는 만들어진 결과를 확인한다.
 """))
     C.append(code("""
-hitters = pd.read_csv(DATA / "hitter_training_v11.csv")
-pitchers = pd.read_csv(DATA / "pitcher_training_v11.csv")
+hitters = pd.read_csv(DATA / "hitter_training_v12.csv")
+pitchers = pd.read_csv(DATA / "pitcher_training_v12.csv")
 
 print(f"타자 {hitters.shape[0]}명 / {hitters.shape[1]}컬럼")
 print(f"투수 {pitchers.shape[0]}명 / {pitchers.shape[1]}컬럼")
