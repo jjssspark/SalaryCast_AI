@@ -17,6 +17,7 @@ CSV를 고치면 `python scripts/build_db.py`로 DB를 다시 만든다. 스키�
 | `player_birth_manual.csv` | 생년. 나이 피처의 근거 | `scripts/collect_player_birth.py`, `scripts/collect_birth_old_fa.py` |
 | `star_features_v2.csv` | MVP·골든글러브·국가대표 연도별 수상 | `scripts/collect_star_features.py` |
 | `hitter_training_v12.csv`, `pitcher_training_v12.csv` | 모델 학습 입력 (타자 137명 / 투수 72명) | `scripts/build_training_v8.py` |
+| `fa_2027_actual.csv` | 2027 FA 실제 계약 12건과 출처. 학습에 쓰지 않고 예측 확인에만 씀 | 기사 조사, `scripts/check_fa2027.py`가 읽음 |
 | `teams.csv`, `position_need.csv` | 구단별 제시가 보정용 메타데이터 | 수동 작성 |
 | `naver_hitter_2010_2026_raw_v2.csv`, `naver_pitcher_2010_2026_raw_v2.csv` | 네이버 스포츠 API 원천 수집 (2010~2026) | `scripts/crawl_naver_v2.py` |
 
