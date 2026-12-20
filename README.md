@@ -9,10 +9,10 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.59-FF4B4B?logo=streamlit&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-![Hitter](https://img.shields.io/badge/%ED%83%80%EC%9E%90%20R%C2%B2-0.628-2E7D32)
+![Hitter](https://img.shields.io/badge/%ED%83%80%EC%9E%90%20R%C2%B2-0.630-2E7D32)
 ![Pitcher](https://img.shields.io/badge/%ED%88%AC%EC%88%98%20R%C2%B2-0.492-2E7D32)
 ![Contracts](https://img.shields.io/badge/FA%20%EA%B3%84%EC%95%BD-211%EA%B1%B4-4F8EF7)
-![Tests](https://img.shields.io/badge/pytest-63%20passed-2E7D32)
+![Tests](https://img.shields.io/badge/pytest-73%20passed-2E7D32)
 
 **[🔗 서비스 열기](https://stovelens-ai.streamlit.app/)** · [데모 영상](https://youtu.be/l_JfLIUhsrg) · [설계 결정](docs/ADR.md) · [트러블슈팅](TROUBLESHOOTING.md) · [회고](docs/portfolio/retrospective.md)
 
@@ -29,8 +29,8 @@
 | 시즌 기록 | 2010~2026 · 17시즌 · 선수 2,012명 |
 | FA 계약 | 211건 (2014~2026) |
 | 학습 표본 | 타자 137명 / 투수 72명 |
-| 성능 (시간 순서 검증) | 타자 R² 0.628 · 평균 오차 3.21억 / 투수 R² 0.492 · 2.64억 |
-| 테스트 | pytest 63개 |
+| 성능 (시간 순서 검증) | 타자 R² 0.630 · 평균 오차 3.22억 / 투수 R² 0.492 · 2.64억 |
+| 테스트 | pytest 73개 |
 
 ### 목차
 
@@ -132,7 +132,7 @@ SalaryCast_AI/
 
 | 대상 | 최종 모델 (v9) | 시간 R² | 시간 MAE | 시간 편향 | 무작위 R² | 표본 |
 |---|---|---|---|---|---|---|
-| 타자 | ratio 단독 (LightGBM+Ridge) · 피처 54개 · 반감기 3년 | 0.628 | 3.21억 | -0.69억 | 0.732 | 137명 |
+| 타자 | ratio 단독 (LightGBM+Ridge) · 피처 54개 · 반감기 3년 | 0.630 | 3.22억 | -0.69억 | 0.732 | 137명 |
 | 투수 | base 0.75 + ratio 0.25 · 피처 상위 25개 | 0.492 | 2.64억 | -0.36억 | 0.700 | 72명 |
 
 2026-12-17에 이름이 같은 두 선수의 계약을 바로잡고 다시 학습한 값입니다(TS-019). 바로 아래 비교값과 접어 둔 실험 기록은 그 전인 계약 210건 기준입니다.
